@@ -38,7 +38,13 @@
       "enhanced_annotated_video_rel": "videos/HG01_enh_annot.mp4",
       "enhanced_telemetry_rel": "telemetry/HG01_enh.json",
       "no_intel_annotated_video_rel": "videos/HG01_orig_no_intel.mp4",
-      "enhanced_no_intel_annotated_video_rel": "videos/HG01_enh_no_intel.mp4"
+      "enhanced_no_intel_annotated_video_rel": "videos/HG01_enh_no_intel.mp4",
+      "detection_time_sec": 54.32,
+      "detection_sec_per_video_sec": 1.922,
+      "detection_measured": true,
+      "enhancement_time_sec": 3115.6,
+      "enhancement_sec_per_video_sec": 110.21,
+      "enhancement_measured": false
     },
     {
       "video_id": "HG02",
@@ -76,7 +82,13 @@
       "enhanced_annotated_video_rel": "videos/HG02_enh_annot.mp4",
       "enhanced_telemetry_rel": "telemetry/HG02_enh.json",
       "no_intel_annotated_video_rel": "videos/HG02_orig_no_intel.mp4",
-      "enhanced_no_intel_annotated_video_rel": "videos/HG02_enh_no_intel.mp4"
+      "enhanced_no_intel_annotated_video_rel": "videos/HG02_enh_no_intel.mp4",
+      "detection_time_sec": 13.04,
+      "detection_sec_per_video_sec": 2.288,
+      "detection_measured": true,
+      "enhancement_time_sec": 628.22,
+      "enhancement_sec_per_video_sec": 110.21,
+      "enhancement_measured": true
     },
     {
       "video_id": "HG03",
@@ -114,7 +126,13 @@
       "enhanced_annotated_video_rel": "videos/HG03_enh_annot.mp4",
       "enhanced_telemetry_rel": "telemetry/HG03_enh.json",
       "no_intel_annotated_video_rel": "videos/HG03_orig_no_intel.mp4",
-      "enhanced_no_intel_annotated_video_rel": "videos/HG03_enh_no_intel.mp4"
+      "enhanced_no_intel_annotated_video_rel": "videos/HG03_enh_no_intel.mp4",
+      "detection_time_sec": 17.33,
+      "detection_sec_per_video_sec": 2.158,
+      "detection_measured": true,
+      "enhancement_time_sec": 882.8,
+      "enhancement_sec_per_video_sec": 110.21,
+      "enhancement_measured": false
     },
     {
       "video_id": "KN01",
@@ -152,7 +170,13 @@
       "enhanced_annotated_video_rel": "videos/KN01_enh_annot.mp4",
       "enhanced_telemetry_rel": "telemetry/KN01_enh.json",
       "no_intel_annotated_video_rel": "videos/KN01_orig_no_intel.mp4",
-      "enhanced_no_intel_annotated_video_rel": "videos/KN01_enh_no_intel.mp4"
+      "enhanced_no_intel_annotated_video_rel": "videos/KN01_enh_no_intel.mp4",
+      "detection_time_sec": 62.73,
+      "detection_sec_per_video_sec": 2.03,
+      "detection_measured": false,
+      "enhancement_time_sec": 3405.5,
+      "enhancement_sec_per_video_sec": 110.21,
+      "enhancement_measured": false
     },
     {
       "video_id": "KN02",
@@ -190,7 +214,13 @@
       "enhanced_annotated_video_rel": "videos/KN02_enh_annot.mp4",
       "enhanced_telemetry_rel": "telemetry/KN02_enh.json",
       "no_intel_annotated_video_rel": "videos/KN02_orig_no_intel.mp4",
-      "enhanced_no_intel_annotated_video_rel": "videos/KN02_enh_no_intel.mp4"
+      "enhanced_no_intel_annotated_video_rel": "videos/KN02_enh_no_intel.mp4",
+      "detection_time_sec": 29.03,
+      "detection_sec_per_video_sec": 2.03,
+      "detection_measured": false,
+      "enhancement_time_sec": 1576.0,
+      "enhancement_sec_per_video_sec": 110.21,
+      "enhancement_measured": false
     },
     {
       "video_id": "KN03",
@@ -228,7 +258,13 @@
       "enhanced_annotated_video_rel": "videos/KN03_enh_annot.mp4",
       "enhanced_telemetry_rel": "telemetry/KN03_enh.json",
       "no_intel_annotated_video_rel": "videos/KN03_orig_no_intel.mp4",
-      "enhanced_no_intel_annotated_video_rel": "videos/KN03_enh_no_intel.mp4"
+      "enhanced_no_intel_annotated_video_rel": "videos/KN03_enh_no_intel.mp4",
+      "detection_time_sec": 17.56,
+      "detection_sec_per_video_sec": 2.042,
+      "detection_measured": true,
+      "enhancement_time_sec": 947.8,
+      "enhancement_sec_per_video_sec": 110.21,
+      "enhancement_measured": false
     },
     {
       "video_id": "NW01",
@@ -265,7 +301,10 @@
       "enhanced_original_video_rel": null,
       "enhanced_annotated_video_rel": null,
       "enhanced_telemetry_rel": null,
-      "no_intel_annotated_video_rel": "videos/NW01_orig_no_intel.mp4"
+      "no_intel_annotated_video_rel": "videos/NW01_orig_no_intel.mp4",
+      "detection_time_sec": 38.55,
+      "detection_sec_per_video_sec": 2.054,
+      "detection_measured": true
     },
     {
       "video_id": "NW02",
@@ -302,7 +341,10 @@
       "enhanced_original_video_rel": null,
       "enhanced_annotated_video_rel": null,
       "enhanced_telemetry_rel": null,
-      "no_intel_annotated_video_rel": "videos/NW02_orig_no_intel.mp4"
+      "no_intel_annotated_video_rel": "videos/NW02_orig_no_intel.mp4",
+      "detection_time_sec": 29.84,
+      "detection_sec_per_video_sec": 2.03,
+      "detection_measured": false
     },
     {
       "video_id": "NW03",
@@ -339,7 +381,10 @@
       "enhanced_original_video_rel": null,
       "enhanced_annotated_video_rel": null,
       "enhanced_telemetry_rel": null,
-      "no_intel_annotated_video_rel": "videos/NW03_orig_no_intel.mp4"
+      "no_intel_annotated_video_rel": "videos/NW03_orig_no_intel.mp4",
+      "detection_time_sec": 21.68,
+      "detection_sec_per_video_sec": 2.03,
+      "detection_measured": false
     }
   ],
   "multicam_scenes": [
@@ -667,5 +712,120 @@
         "enhanced_telemetry_rel": null
       }
     }
-  ]
+  ],
+  "runtime_benchmarks": {
+    "hardware": "NVIDIA GeForce RTX 5060 Ti",
+    "model_load_sec": 1.07,
+    "analysis_fps": 15,
+    "detection_summary": {
+      "total_video_sec": 69.37,
+      "total_detect_sec": 140.8,
+      "avg_sec_per_video_sec": 2.03,
+      "avg_realtime_factor": 0.49,
+      "avg_analyzed_fps": 7.4,
+      "avg_ms_per_frame": 135.1
+    },
+    "detection_clips": [
+      {
+        "video_id": "HG02",
+        "title": "CCTV Handgun 2 \u2014 Retail Counter (214325)",
+        "resolution": "960x540",
+        "video_fps": 30.0,
+        "total_frames": 171,
+        "analyzed_frames": 86,
+        "video_duration_sec": 5.7,
+        "detection_time_sec": 13.04,
+        "sec_per_video_sec": 2.288,
+        "realtime_factor": 0.44,
+        "analyzed_fps_throughput": 6.59,
+        "ms_per_analyzed_frame": 151.6,
+        "confirmed_alerts": 11
+      },
+      {
+        "video_id": "HG03",
+        "title": "CCTV Handgun 3 \u2014 In-Store Handgun (213340)",
+        "resolution": "960x540",
+        "video_fps": 30.0,
+        "total_frames": 241,
+        "analyzed_frames": 121,
+        "video_duration_sec": 8.03,
+        "detection_time_sec": 17.33,
+        "sec_per_video_sec": 2.158,
+        "realtime_factor": 0.46,
+        "analyzed_fps_throughput": 6.98,
+        "ms_per_analyzed_frame": 143.3,
+        "confirmed_alerts": 8
+      },
+      {
+        "video_id": "KN03",
+        "title": "CCTV Knife 3 \u2014 Fast Knife Swing (230047)",
+        "resolution": "960x492",
+        "video_fps": 30.0,
+        "total_frames": 258,
+        "analyzed_frames": 129,
+        "video_duration_sec": 8.6,
+        "detection_time_sec": 17.56,
+        "sec_per_video_sec": 2.042,
+        "realtime_factor": 0.49,
+        "analyzed_fps_throughput": 7.35,
+        "ms_per_analyzed_frame": 136.1,
+        "confirmed_alerts": 8
+      },
+      {
+        "video_id": "NW01",
+        "title": "No-Weapon 1 \u2014 Convenience Store Interaction",
+        "resolution": "960x540",
+        "video_fps": 30.0,
+        "total_frames": 563,
+        "analyzed_frames": 282,
+        "video_duration_sec": 18.77,
+        "detection_time_sec": 38.55,
+        "sec_per_video_sec": 2.054,
+        "realtime_factor": 0.49,
+        "analyzed_fps_throughput": 7.32,
+        "ms_per_analyzed_frame": 136.7,
+        "confirmed_alerts": 49
+      },
+      {
+        "video_id": "HG01",
+        "title": "CCTV Handgun 1 \u2014 Store Counter Robbery (230249)",
+        "resolution": "960x510",
+        "video_fps": 30.0,
+        "total_frames": 848,
+        "analyzed_frames": 424,
+        "video_duration_sec": 28.27,
+        "detection_time_sec": 54.32,
+        "sec_per_video_sec": 1.922,
+        "realtime_factor": 0.52,
+        "analyzed_fps_throughput": 7.81,
+        "ms_per_analyzed_frame": 128.1,
+        "confirmed_alerts": 160
+      }
+    ],
+    "enhancement_summary": {
+      "total_video_sec": 5.7,
+      "total_enhancement_sec": 628.22,
+      "avg_sec_per_video_sec": 110.21,
+      "avg_effective_fps": 0.27,
+      "avg_ms_per_frame": 3673.8
+    },
+    "enhancement_clips": [
+      {
+        "video_id": "HG02",
+        "title": "CCTV Handgun 2 \u2014 Retail Counter (214325)",
+        "resolution": "960x540",
+        "total_frames": 171,
+        "video_fps": 30.0,
+        "video_duration_sec": 5.7,
+        "extract_resize_sec": 6.51,
+        "basicvsrpp_infer_sec": 590.38,
+        "restore_rebuild_sec": 31.33,
+        "total_enhancement_sec": 628.22,
+        "sec_per_video_sec": 110.21,
+        "ms_per_frame": 3673.8,
+        "effective_fps": 0.27
+      }
+    ],
+    "proof_video_rel": "videos/runtime_benchmark_demo.mp4"
+  }
 }

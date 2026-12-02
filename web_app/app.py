@@ -1473,6 +1473,7 @@ def get_active_single_context(single_videos: list[dict]):
 
     if use_enh:
         orig_mp4 = WEB_DATA_DIR / entry["enhanced_original_video_rel"]
+        annot_mp4 = WEB_DATA_DIR / entry["enhanced_annotated_video_rel"]
         if not cctv_intel and entry.get("enhanced_no_intel_annotated_video_rel"):
             no_intel_p = WEB_DATA_DIR / entry["enhanced_no_intel_annotated_video_rel"]
             annot_mp4 = no_intel_p if no_intel_p.exists() else (WEB_DATA_DIR / entry["enhanced_annotated_video_rel"])
@@ -1487,6 +1488,7 @@ def get_active_single_context(single_videos: list[dict]):
         }
     else:
         orig_mp4 = WEB_DATA_DIR / entry["original_video_rel"]
+        annot_mp4 = WEB_DATA_DIR / entry["annotated_video_rel"]
         if not cctv_intel and entry.get("no_intel_annotated_video_rel"):
             no_intel_p = WEB_DATA_DIR / entry["no_intel_annotated_video_rel"]
             annot_mp4 = no_intel_p if no_intel_p.exists() else (WEB_DATA_DIR / entry["annotated_video_rel"])
@@ -1972,6 +1974,16 @@ def render_single_video_page(single_videos: list[dict], mc_scenes: list[dict], e
                 else:
                     st_title = "Analysis complete"
                     st_detail = f"{len(filtered_records)} observation(s) at {ss['conf_pct']}% · {'CCTV Intel ON' if ss['cctv_intel'] else 'Raw Detector'}"
+                    det_t = entry.get("detection_time_sec")
+                    det_ratio = entry.get("detection_sec_per_video_sec")
+                    vid_dur = entry.get("orig_meta", {}).get("duration_seconds")
+                    if det_t and vid_dur:
+                        prefix = "" if entry.get("detection_measured", True) else "~"
+                        st_detail += f"<br/>RTX 5060 Ti (15 FPS): <b>{prefix}{det_t:.2f}s</b> for {vid_dur:.2f}s video ({det_ratio:.2f}s/sec)"
+                    if entry.get("version") == "Enhanced" and entry.get("enhancement_time_sec"):
+                        enh_t = float(entry["enhancement_time_sec"])
+                        ep = "" if entry.get("enhancement_measured", False) else "~"
+                        st_detail += f"<br/>BasicVSR++ Enhancement: <b>{ep}{enh_t:.1f}s</b> ({enh_t/60.0:.1f} min)"
                 st.markdown(
                     f"""
                     <div class='fk-status-card'>
@@ -2528,7 +2540,7 @@ def render_multicam_page(mc_scenes: list[dict]) -> None:
                     st.download_button("Combined Timeline (CSV)", data=mc_csv, file_name=f"FORENSIKADA_{scene['scene_key']}_combined.csv", mime="text/csv", width="stretch")
 
 
-def render_evaluator_guide_page() -> None:
+def render_evaluator_guide_page(runtime_benchmarks: dict | None = None) -> None:
     st.markdown("<div style='padding:16px 22px;'>", unsafe_allow_html=True)
     c1, c2 = st.columns([1.1, 1.0], gap="large")
     with c1:
@@ -2575,6 +2587,62 @@ def render_evaluator_guide_page() -> None:
                 | **Staged Tapo Val 44 (Post-CCTV)** | — | 37/44 | **44/44 (100.0%)** |
                 """
             )
+
+    if runtime_benchmarks:
+        det_sum = runtime_benchmarks.get("detection_summary", {})
+        enh_sum = runtime_benchmarks.get("enhancement_summary", {})
+        det_clips = runtime_benchmarks.get("detection_clips", [])
+        enh_clips = runtime_benchmarks.get("enhancement_clips", [])
+        enh_by_id = {c["video_id"]: c for c in enh_clips}
+        hw = runtime_benchmarks.get("hardware", "NVIDIA GeForce RTX 5060 Ti")
+        proof_rel = runtime_benchmarks.get("proof_video_rel")
+
+        st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
+        r1, r2 = st.columns([1.05, 1.05], gap="large")
+        with r1:
+            with st.container(border=True):
+                st.markdown(f"<div class='fk-sec fk-sec-first'>RUNTIME & PROCESSING SPEED BENCHMARK ({hw.upper()})</div>", unsafe_allow_html=True)
+                st.markdown(
+                    f"""
+                    <div class='fk-metrics-row'>
+                        <div class='fk-metric-card'><div class='fk-metric-num'>{det_sum.get('avg_sec_per_video_sec', 2.03):.2f}s</div><div class='fk-metric-lbl'>DETECT / SEC VIDEO (15 FPS)</div></div>
+                        <div class='fk-metric-card'><div class='fk-metric-num'>{det_sum.get('avg_analyzed_fps', 7.40):.1f} FPS</div><div class='fk-metric-lbl'>INFERENCE THROUGHPUT</div></div>
+                        <div class='fk-metric-card'><div class='fk-metric-num'>{enh_sum.get('avg_sec_per_video_sec', 110.2):.1f}s</div><div class='fk-metric-lbl'>BASICVSR++ / SEC VIDEO</div></div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                rows_md = [
+                    "| CCTV Clip | Video Length | Detection Time (15 FPS) | Time / Sec of Video | Throughput | BasicVSR++ Time |",
+                    "| :--- | :---: | :---: | :---: | :---: | :---: |",
+                ]
+                for c in det_clips:
+                    ec = enh_by_id.get(c["video_id"])
+                    enh_str = f"**{ec['total_enhancement_sec']:.1f}s** ({ec['total_enhancement_sec']/60.0:.2f}m)" if ec else "—"
+                    rows_md.append(
+                        f"| **{c['video_id']}** | {c['video_duration_sec']:.2f} s | **{c['detection_time_sec']:.2f} s** | {c['sec_per_video_sec']:.2f} s/sec | {c['analyzed_fps_throughput']:.2f} FPS | {enh_str} |"
+                    )
+                rows_md.append(
+                    f"| **Overall Avg** | **{det_sum.get('total_video_sec', 69.37):.2f} s** | **{det_sum.get('total_detect_sec', 140.80):.2f} s** | **{det_sum.get('avg_sec_per_video_sec', 2.03):.2f} s/sec** | **{det_sum.get('avg_analyzed_fps', 7.40):.2f} FPS** | **{enh_sum.get('avg_sec_per_video_sec', 110.21):.1f} s/sec** |"
+                )
+                st.markdown("\n".join(rows_md))
+                st.markdown(
+                    f"<div class='fk-muted' style='margin-top:6px;'>Model 12 load time: <b>{runtime_benchmarks.get('model_load_sec', 1.07):.2f}s</b> (one-time startup) · Average per-frame latency: <b>{det_sum.get('avg_ms_per_frame', 135.1):.1f} ms</b> (Faster R-CNN + MobileNetV3 Person Gate + Temporal Consistency). At 5 FPS standard operational sampling, detection runs faster than real-time (~0.68 s per second of video). BasicVSR++ is an optional offline forensic enhancement pass (~10.47 min for a 5.70 s 30 FPS clip).</div>",
+                    unsafe_allow_html=True,
+                )
+        with r2:
+            with st.container(border=True):
+                st.markdown("<div class='fk-sec fk-sec-first'>SAMPLE TIMING PROOF VIDEO (1:1 REAL-TIME DETECTION + BASICVSR++)</div>", unsafe_allow_html=True)
+                proof_path = (WEB_DATA_DIR / proof_rel) if proof_rel else None
+                if proof_path is not None and proof_path.exists():
+                    st.video(str(proof_path))
+                    st.markdown(
+                        "<div class='fk-muted' style='margin-top:6px;'>Part 1 replays the actual RTX 5060 Ti detection run on <b>HG02 (5.70s)</b> at 1:1 wall-clock speed (0.00s → 13.04s). Part 2 displays the measured <b>BasicVSR++ enhancement timing</b> (628.2s total) alongside the Original vs. Enhanced visual comparison.</div>",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    st.info("Sample runtime proof video unavailable.")
+
     st.markdown("</div>", unsafe_allow_html=True)
 
 
@@ -2728,7 +2796,7 @@ def main() -> None:
     elif ss["active_mode"] == "Multi-camera":
         render_multicam_page(mc_scenes)
     else:
-        render_evaluator_guide_page()
+        render_evaluator_guide_page(index.get("runtime_benchmarks"))
 
     lock_dropdowns_non_editable()
 
