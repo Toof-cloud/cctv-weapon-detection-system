@@ -1,9 +1,14 @@
+import re
 import subprocess
+import time
 from pathlib import Path
 
 import cv2
 
 from app.services.video_service import VideoService
+
+
+_FRAME_PROGRESS_RE = re.compile(r"Processed frames\s+(\d+)-(\d+)/(\d+)")
 
 
 class VideoEnhancementService:
@@ -20,6 +25,8 @@ class VideoEnhancementService:
         input_video_path: str,
         output_video_path: str,
         gpu_fraction: float = 0.5,
+        max_dimension: int | None = 960,
+        progress_cb=None,
     ):
 
         frames_dir = "outputs/frames_for_enhancement"
@@ -28,6 +35,13 @@ class VideoEnhancementService:
         metadata = self.video_service.get_metadata(
             input_video_path
         )
+        total_frames = int(metadata.get("frame_count") or metadata.get("total_frames") or 0)
+        if total_frames <= 0:
+            cap = cv2.VideoCapture(str(input_video_path))
+            total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+            cap.release()
+        fps = float(metadata.get("fps") or 30.0)
+        duration_sec = total_frames / max(1.0, fps)
 
         for directory in [frames_dir, enhanced_dir]:
             path = Path(directory)
@@ -35,22 +49,39 @@ class VideoEnhancementService:
             for old_frame in path.glob("*.png"):
                 old_frame.unlink()
 
+        t_total0 = time.perf_counter()
+
+        if progress_cb:
+            progress_cb("extract", 0, total_frames)
+        t_ext0 = time.perf_counter()
         self.video_service.extract_frames(
             input_video_path,
             frames_dir,
         )
 
-        self.resize_frames_for_enhancement(
-            frames_dir,
-            max_dimension=960,
-        )
+        if max_dimension is not None:
+            if progress_cb:
+                progress_cb("resize", 0, total_frames)
+            self.resize_frames_for_enhancement(
+                frames_dir,
+                max_dimension=max_dimension,
+            )
+        extract_resize_sec = time.perf_counter() - t_ext0
 
+        if progress_cb:
+            progress_cb("infer", 0, total_frames)
+        t_inf0 = time.perf_counter()
         self.run_basicvsrpp(
             frames_dir,
             enhanced_dir,
             gpu_fraction=gpu_fraction,
+            progress_cb=progress_cb,
         )
+        infer_sec = time.perf_counter() - t_inf0
 
+        if progress_cb:
+            progress_cb("rebuild", total_frames, total_frames)
+        t_reb0 = time.perf_counter()
         self.restore_frame_resolution(
             enhanced_dir,
             metadata["width"],
@@ -62,6 +93,21 @@ class VideoEnhancementService:
             output_video_path,
             metadata["fps"],
         )
+        rebuild_sec = time.perf_counter() - t_reb0
+        total_sec = time.perf_counter() - t_total0
+
+        return {
+            "extract_resize_sec": round(extract_resize_sec, 2),
+            "infer_sec": round(infer_sec, 2),
+            "rebuild_sec": round(rebuild_sec, 2),
+            "total_sec": round(total_sec, 2),
+            "total_frames": total_frames,
+            "duration_sec": round(duration_sec, 2),
+            "max_dimension": max_dimension,
+            "width": int(metadata["width"]),
+            "height": int(metadata["height"]),
+            "fps": round(fps, 2),
+        }
 
     @staticmethod
     def resize_frames_for_enhancement(
@@ -123,8 +169,9 @@ class VideoEnhancementService:
         input_frames_dir,
         output_frames_dir,
         gpu_fraction: float = 0.5,
+        progress_cb=None,
     ):
-        """Run chunked BasicVSR++ inference through WSL."""
+        """Run chunked BasicVSR++ inference through WSL with live stdout progress."""
 
         output_dir = Path(output_frames_dir)
         output_dir.mkdir(
@@ -146,25 +193,40 @@ class VideoEnhancementService:
             f"{output_frames_dir}"
         )
 
-        result = subprocess.run(
+        proc = subprocess.Popen(
             [
                 "wsl",
                 "/home/pc/thesis/mmagic_env/bin/python",
+                "-u",
                 "/home/pc/thesis/mmagic/"
                 "basicvsr_enhance_folder.py",
                 input_wsl,
                 output_wsl,
                 str(gpu_fraction),
             ],
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
             text=True,
+            bufsize=1,
         )
 
-        print(result.stdout)
+        output_lines = []
+        assert proc.stdout is not None
+        for raw_line in proc.stdout:
+            line = raw_line.rstrip()
+            output_lines.append(line)
+            print(line, flush=True)
+            if progress_cb:
+                match = _FRAME_PROGRESS_RE.search(line)
+                if match:
+                    end_idx = int(match.group(2)) + 1
+                    total = int(match.group(3))
+                    progress_cb("infer", min(end_idx, total), total)
 
-        if result.returncode != 0:
+        returncode = proc.wait()
+        if returncode != 0:
             raise RuntimeError(
-                result.stderr
+                "\n".join(output_lines[-20:]) or "BasicVSR++ WSL process failed."
             )
 
     def verify_wsl_access(self):

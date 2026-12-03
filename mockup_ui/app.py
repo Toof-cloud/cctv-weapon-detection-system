@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import csv
+from datetime import datetime
 import importlib.util
 import logging
 from hashlib import sha256
-from math import sin, tau
+from math import ceil, sin, tau
 from pathlib import Path
 import subprocess
 import sys
@@ -287,28 +289,104 @@ class EnhancementRestorationPreview(QWidget):
         painter.drawText(badge.adjusted(10, 0, -8, 0), Qt.AlignmentFlag.AlignVCenter, f"BASICVSR++  ·  {direction}")
 
 
+def _format_stopwatch(seconds: float, *, tenths: bool = True) -> str:
+    seconds = max(0.0, float(seconds))
+    mins = int(seconds // 60)
+    rem = seconds - mins * 60
+    if tenths:
+        return f"{mins:02d}:{rem:04.1f}"
+    return f"{mins:02d}:{int(round(rem)):02d}"
+
+
+def _append_desktop_timing_log(
+    *,
+    video_name: str,
+    width: int,
+    height: int,
+    source_fps: float,
+    analysis_fps: int | str,
+    duration_sec: float,
+    frames: int,
+    task: str,
+    elapsed_sec: float,
+    max_dimension: int | str = "",
+) -> None:
+    """Append a structured timing row to outputs/runtime_benchmarks/desktop_timing_log.csv."""
+    try:
+        log_path = ROOT_DIR / "outputs" / "runtime_benchmarks" / "desktop_timing_log.csv"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        write_header = not log_path.exists()
+        sec_per_vid_sec = round(elapsed_sec / max(0.01, duration_sec), 3) if duration_sec > 0 else 0.0
+        with open(log_path, "a", newline="", encoding="utf-8") as fh:
+            writer = csv.writer(fh)
+            if write_header:
+                writer.writerow([
+                    "timestamp", "video_name", "width", "height", "source_fps",
+                    "analysis_fps", "duration_sec", "frames", "task",
+                    "elapsed_sec", "sec_per_video_sec", "max_dimension",
+                ])
+            writer.writerow([
+                datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                video_name, width, height, round(source_fps, 2),
+                analysis_fps, round(duration_sec, 2), frames, task,
+                round(elapsed_sec, 2), sec_per_vid_sec, max_dimension,
+            ])
+    except Exception:
+        logging.exception("Could not append desktop timing log")
+
+
 class EnhancementWorker(QThread):
-    progress = Signal(str)
-    succeeded = Signal(str, object)
+    progress = Signal(str, int, int)
+    succeeded = Signal(str, object, object)
     failed = Signal(str)
 
-    def __init__(self, input_path: Path, output_path: Path, parent=None):
+    def __init__(self, input_path: Path, output_path: Path, parent=None, *, max_dimension: int | None = 960):
         super().__init__(parent)
         self.input_path = input_path
         self.output_path = output_path
+        self.max_dimension = max_dimension
 
     def run(self):
         try:
             from app.services.video_enhancement_service import VideoEnhancementService
             enhancer = VideoEnhancementService()
-            self.progress.emit("Connecting to BasicVSR++ WSL environment...")
+            self.progress.emit("Connecting to BasicVSR++ WSL environment...", 0, 0)
             if not enhancer.verify_wsl_access():
                 self.failed.emit("WSL Linux environment is not accessible.")
                 return
 
-            self.progress.emit("Running BasicVSR++ video super-resolution on GPU... This may take a few moments.")
-            enhancer.enhance_video(str(self.input_path), str(self.output_path))
-            self.progress.emit("Validating the restored video and preparing the enhanced preview...")
+            def _on_stage_progress(stage: str, done: int, total: int):
+                if stage == "extract":
+                    self.progress.emit("Extracting frames from input video...", 0, total)
+                elif stage == "resize":
+                    self.progress.emit("Preparing frames for BasicVSR++ GPU inference...", 0, total)
+                elif stage == "infer":
+                    if done > 0 and total > 0:
+                        self.progress.emit(
+                            f"Running BasicVSR++ super-resolution on GPU (frame {done:,} of {total:,})...",
+                            done,
+                            total,
+                        )
+                    else:
+                        self.progress.emit(
+                            "Running BasicVSR++ video super-resolution on GPU... This may take a few moments.",
+                            0,
+                            total,
+                        )
+                elif stage == "rebuild":
+                    self.progress.emit("Restoring resolution and rebuilding enhanced MP4...", total, total)
+
+            timing = enhancer.enhance_video(
+                str(self.input_path),
+                str(self.output_path),
+                max_dimension=self.max_dimension,
+                progress_cb=_on_stage_progress,
+            )
+            self.progress.emit(
+                "Validating the restored video and preparing the enhanced preview...",
+                int(timing.get("total_frames", 0)),
+                int(timing.get("total_frames", 0)),
+            )
 
             if not self.output_path.exists():
                 self.failed.emit("Enhanced video output was not created.")
@@ -322,7 +400,7 @@ class EnhancementWorker(QThread):
                 self.failed.emit("Could not decode first frame of enhanced video.")
                 return
 
-            self.succeeded.emit(str(self.output_path), frame)
+            self.succeeded.emit(str(self.output_path), frame, timing)
         except Exception as exc:
             self.failed.emit(str(exc))
 
@@ -338,7 +416,14 @@ class VideoEnhancementDialog(QDialog):
         self.output_path = output_path or (MOCKUP_DIR / "outputs" / "enhanced_videos" / f"{video.path.stem}_{source_digest}_enhanced.mp4")
         self.enhanced_video_path: Path | None = None
         self.enhanced_first_frame = None
+        self.enhancement_timing: dict | None = None
         self._worker: EnhancementWorker | None = None
+        self._enh_started: float | None = None
+        self._infer_started: float | None = None
+        self._enh_done_frames: int = 0
+        self._enh_total_frames: int = int(video.frame_count)
+        self._enh_timer = QTimer(self)
+        self._enh_timer.timeout.connect(self._update_enhancement_clock)
 
         self.setObjectName("videoEnhancementDialog")
         self.setWindowTitle("Video Enhancement")
@@ -473,10 +558,10 @@ class VideoEnhancementDialog(QDialog):
         preview_layout.addWidget(enhanced_card, 1)
         body_layout.addWidget(previews, 1)
 
-        # Retained as a hidden compatibility hook. The visible feedback is the
-        # bidirectional restoration sweep rather than a generic loading bar.
         self.enhancement_progress = QProgressBar()
         self.enhancement_progress.setRange(0, 0)
+        self.enhancement_progress.setTextVisible(False)
+        self.enhancement_progress.setFixedHeight(12)
         self.enhancement_progress.setVisible(False)
 
         process = QFrame()
@@ -504,6 +589,18 @@ class VideoEnhancementDialog(QDialog):
             stages.addWidget(stage, 1)
             self.stage_labels.append(stage)
         process_layout.addLayout(stages)
+        process_layout.addWidget(self.enhancement_progress)
+        timing_row = QHBoxLayout()
+        self.enh_frames_label = QLabel(
+            f"{video.width}×{video.height} @ {video.fps:.2f} FPS · {video.frame_count:,} frames ({video.duration:.2f} s)"
+        )
+        self.enh_frames_label.setObjectName("processingFrames")
+        timing_row.addWidget(self.enh_frames_label)
+        timing_row.addStretch()
+        self.enh_clock_label = QLabel("ELAPSED  00:00.0  ·  ETA  —")
+        self.enh_clock_label.setObjectName("processingEta")
+        timing_row.addWidget(self.enh_clock_label)
+        process_layout.addLayout(timing_row)
         self.notice = QLabel(
             "Start enhancement, then apply the finished video to continue with detection."
         )
@@ -589,17 +686,53 @@ class VideoEnhancementDialog(QDialog):
         self.enhanced_stack.setCurrentWidget(self.enhanced_preview)
         self.enhanced_caption.setText("Restored frame · ready to use for weapon detection")
 
-    def _update_enhancement_progress(self, message: str):
+    def _update_enhancement_clock(self):
+        if self._enh_started is None:
+            return
+        elapsed = monotonic() - self._enh_started
+        elapsed_str = _format_stopwatch(elapsed, tenths=True)
+        done = self._enh_done_frames
+        total = self._enh_total_frames
+        if self._infer_started is not None and done >= 4 and total > done:
+            infer_elapsed = max(0.01, monotonic() - self._infer_started)
+            remaining = max(0.0, infer_elapsed * (total - done) / done)
+            eta_str = _format_stopwatch(remaining, tenths=False)
+        elif total > 0 and done >= total:
+            eta_str = "00:00"
+        else:
+            eta_str = "calculating"
+        if total > 0 and done > 0:
+            pct = min(100, int(round(100 * done / total)))
+            self.enh_frames_label.setText(f"Frame {done:,} / {total:,} ({pct}%)")
+        self.enh_clock_label.setText(f"ELAPSED  {elapsed_str}  ·  ETA  {eta_str}")
+
+    def _update_enhancement_progress(self, message: str, done: int = 0, total: int = 0):
         self.notice.setText(message)
-        if "Connecting" in message:
+        if total > 0:
+            self._enh_total_frames = total
+        if done > 0:
+            self._enh_done_frames = done
+        if "Connecting" in message or "Extracting" in message or "Preparing" in message:
             self._set_stage(0)
-            self.process_status.setText("INITIALIZING ENGINE")
+            self.process_status.setText("PREPARING FRAMES")
+            self.enhancement_progress.setRange(0, 0)
         elif "Running" in message:
             self._set_stage(1)
             self.process_status.setText("RESTORING FRAMES")
-        elif "Validating" in message:
+            if self._infer_started is None:
+                self._infer_started = monotonic()
+            if done > 0 and self._enh_total_frames > 0:
+                pct = min(99, int(round(100 * done / self._enh_total_frames)))
+                self.enhancement_progress.setRange(0, 100)
+                self.enhancement_progress.setValue(pct)
+            else:
+                self.enhancement_progress.setRange(0, 0)
+        elif "Restoring" in message or "Validating" in message:
             self._set_stage(2)
             self.process_status.setText("VERIFYING OUTPUT")
+            self.enhancement_progress.setRange(0, 100)
+            self.enhancement_progress.setValue(99)
+        self._update_enhancement_clock()
 
     def _handle_run_or_apply(self):
         if self.enhanced_video_path is not None:
@@ -616,6 +749,15 @@ class VideoEnhancementDialog(QDialog):
         self._set_stage(0)
         self.process_status.setText("INITIALIZING ENGINE")
         self.notice.setText("Initializing BasicVSR++ video enhancement on GPU...")
+        self._enh_started = monotonic()
+        self._infer_started = None
+        self._enh_done_frames = 0
+        self._enh_total_frames = int(self.video.frame_count)
+        self.enhancement_progress.setRange(0, 0)
+        self.enhancement_progress.setVisible(True)
+        self.enh_frames_label.setText(f"Frame 0 / {self._enh_total_frames:,} (0%)")
+        self.enh_clock_label.setText("ELAPSED  00:00.0  ·  ETA  calculating")
+        self._enh_timer.start(500)
 
         out_path = self.output_path
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -626,26 +768,59 @@ class VideoEnhancementDialog(QDialog):
         self._worker.failed.connect(self._enhancement_failed)
         self._worker.start()
 
-    def _enhancement_succeeded(self, enhanced_path: str, first_frame):
+    def _enhancement_succeeded(self, enhanced_path: str, first_frame, timing: dict | None = None):
+        self._enh_timer.stop()
         if self._worker:
             self._worker.wait()
         self.enhanced_video_path = Path(enhanced_path)
         self.enhanced_first_frame = first_frame
+        self.enhancement_timing = timing or {}
+        total_sec = float(self.enhancement_timing.get("total_sec") or (monotonic() - self._enh_started if self._enh_started else 0.0))
+        dur_sec = float(self.enhancement_timing.get("duration_sec") or self.video.duration or 0.0)
+        sec_per_vid = total_sec / max(0.01, dur_sec) if dur_sec > 0 else 0.0
+        ext_sec = float(self.enhancement_timing.get("extract_resize_sec", 0.0))
+        inf_sec = float(self.enhancement_timing.get("infer_sec", 0.0))
+        reb_sec = float(self.enhancement_timing.get("rebuild_sec", 0.0))
+        max_dim = self.enhancement_timing.get("max_dimension", 960)
         self.restoration_preview.stop()
         self._show_enhanced_frame(first_frame)
         self._set_stage(completed=True)
+        self.enhancement_progress.setRange(0, 100)
+        self.enhancement_progress.setValue(100)
+        self.enhancement_progress.setVisible(True)
         self.engine_status.setText("ENHANCED VIDEO READY")
         self.preview_status.setText("ENHANCED")
         self.process_status.setText("RESTORATION COMPLETE")
-        self.notice.setText("BasicVSR++ enhancement completed. Apply the enhanced video to use it for detection.")
+        self.enh_frames_label.setText(
+            f"COMPLETE · Time taken {_format_stopwatch(total_sec, tenths=False)} ({total_sec:.1f} s) for {dur_sec:.2f} s video · {sec_per_vid:.1f} s/sec"
+        )
+        self.enh_clock_label.setText(f"{self.video.width}×{self.video.height} @ {self.video.fps:.2f} FPS")
+        self.notice.setText(
+            f"BasicVSR++ enhancement completed (Extract {ext_sec:.1f}s · BasicVSR++ {inf_sec:.1f}s · Rebuild {reb_sec:.1f}s). "
+            "Apply the enhanced video to use it for detection."
+        )
+        _append_desktop_timing_log(
+            video_name=self.video.path.name,
+            width=self.video.width,
+            height=self.video.height,
+            source_fps=self.video.fps,
+            analysis_fps="",
+            duration_sec=dur_sec,
+            frames=int(self.video.frame_count),
+            task="enhance",
+            elapsed_sec=total_sec,
+            max_dimension=("native" if max_dim is None else max_dim),
+        )
         self.run_button.setText("Apply Enhanced Video")
         self.run_button.setEnabled(True)
         self.close_button.setEnabled(True)
 
     def _enhancement_failed(self, error_msg: str):
+        self._enh_timer.stop()
         if self._worker:
             self._worker.wait()
         self.restoration_preview.stop()
+        self.enhancement_progress.setVisible(False)
         self.enhanced_stack.setCurrentWidget(self.enhanced_preview)
         self._set_stage(0, failed=True)
         self.engine_status.setText("ENHANCEMENT INTERRUPTED")
@@ -990,13 +1165,24 @@ class ScanWave(QWidget):
 
 
 class ProcessingDialog(QDialog):
-    def __init__(self, total_frames: int, parent=None, *, camera_count: int = 1):
+    def __init__(
+        self,
+        total_frames: int,
+        parent=None,
+        *,
+        camera_count: int = 1,
+        video_info=None,
+        analysis_fps: int | None = None,
+    ):
         super().__init__(parent)
         self.total_frames = total_frames
         self.camera_count = camera_count
+        self.video_info = video_info
+        self.analysis_fps = analysis_fps
         self._started = monotonic()
         self._allow_close = False
         self._last_percent = -1
+        self._frozen_elapsed: float | None = None
         self.setObjectName("processingDialog")
         self.setWindowTitle("Weapon detection in progress")
         self.setWindowModality(Qt.WindowModality.WindowModal)
@@ -1087,12 +1273,21 @@ class ProcessingDialog(QDialog):
         self.eta.setObjectName("processingEta")
         progress_meta.addWidget(self.eta)
         body_layout.addLayout(progress_meta)
+        spec_text = (
+            f"{video_info.width}×{video_info.height} @ {video_info.fps:.2f} FPS ({video_info.duration:.2f} s)"
+            + (f" · analyzed at {analysis_fps} FPS" if analysis_fps else "")
+            if video_info is not None
+            else "Measuring processing speed…"
+        )
+        self.speed_label = QLabel(spec_text)
+        self.speed_label.setObjectName("processingFrames")
+        body_layout.addWidget(self.speed_label)
         note = QLabel("The annotated video and detection summary will appear when analysis finishes.")
         note.setObjectName("processingNote")
         note.setWordWrap(True)
         body_layout.addWidget(note)
         footer = QHBoxLayout()
-        self.elapsed = QLabel("ELAPSED  00:00")
+        self.elapsed = QLabel("ELAPSED  00:00.0")
         self.elapsed.setObjectName("processingElapsed")
         footer.addWidget(self.elapsed)
         footer.addStretch()
@@ -1107,7 +1302,7 @@ class ProcessingDialog(QDialog):
         self._set_stage(0)
         self._timer = QTimer(self)
         self._timer.timeout.connect(self._update_elapsed)
-        self._timer.start(500)
+        self._timer.start(100)
 
     def showEvent(self, event):
         super().showEvent(event)
@@ -1118,11 +1313,22 @@ class ProcessingDialog(QDialog):
             self.move(center.x() - frame.width() // 2, center.y() - frame.height() // 2)
 
     def _update_elapsed(self):
-        seconds = int(monotonic() - self._started)
-        self.elapsed.setText(f"ELAPSED  {seconds // 60:02d}:{seconds % 60:02d}")
-        if 0 < self._last_percent < 100 and seconds:
-            remaining = max(0, round(seconds * (100 - self._last_percent) / self._last_percent))
-            self.eta.setText(f"EST. REMAINING  {remaining // 60:02d}:{remaining % 60:02d}")
+        elapsed = self._frozen_elapsed if self._frozen_elapsed is not None else (monotonic() - self._started)
+        self.elapsed.setText(f"ELAPSED  {_format_stopwatch(elapsed, tenths=True)}")
+        if 3 <= self._last_percent < 100 and elapsed > 0.2:
+            remaining = max(0.0, elapsed * (100.0 - self._last_percent) / self._last_percent)
+            self.eta.setText(f"EST. REMAINING  {_format_stopwatch(remaining, tenths=False)}")
+            processed = max(1.0, self.total_frames * (self._last_percent / 100.0))
+            fps_rate = processed / elapsed
+            if self.video_info is not None and self.video_info.fps > 0:
+                vid_sec_done = processed / self.video_info.fps
+                sec_per_vid = elapsed / max(0.01, vid_sec_done)
+                self.speed_label.setText(
+                    f"{fps_rate:.1f} frames/s · {sec_per_vid:.2f} s per sec of video · "
+                    f"{self.video_info.width}×{self.video_info.height} @ {self.video_info.fps:.0f} FPS"
+                )
+            else:
+                self.speed_label.setText(f"{fps_rate:.1f} frames/s")
 
     def _set_stage(self, active: int, *, complete: bool = False):
         for index, step in enumerate(self.stage_labels):
@@ -1161,7 +1367,19 @@ class ProcessingDialog(QDialog):
             self.engine_badge.setText("FASTER R-CNN · LIVE")
             self._set_stage(2 if verifying else 1, complete=percent >= 100)
             if percent >= 100:
+                self._frozen_elapsed = monotonic() - self._started
+                self._timer.stop()
+                self.elapsed.setText(f"ELAPSED  {_format_stopwatch(self._frozen_elapsed, tenths=True)}")
                 self.eta.setText("COMPLETE")
+                if self.video_info is not None and self.video_info.duration > 0:
+                    spv = self._frozen_elapsed / max(0.01, self.video_info.duration)
+                    afps = f" · analyzed at {self.analysis_fps} FPS" if self.analysis_fps else ""
+                    self.speed_label.setText(
+                        f"COMPLETE · Time taken {self._frozen_elapsed:.1f} s for {self.video_info.duration:.2f} s video ({spv:.2f} s/sec) · "
+                        f"{self.video_info.width}×{self.video_info.height} @ {self.video_info.fps:.0f} FPS{afps}"
+                    )
+                else:
+                    self.speed_label.setText(f"COMPLETE · Time taken {self._frozen_elapsed:.1f} s")
 
     def accept(self):
         self._allow_close = True
@@ -1252,7 +1470,7 @@ class ForensicReportDialog(QDialog):
             ("DETECTION SUMMARY", f"{len(result.detections):,} observations · {result.positive_frames:,} positive frames\n"
                                   f"Handgun: {result.counts.get('handgun', 0):,} · Knife: {result.counts.get('knife', 0):,}"),
             ("PROCESSING", f"{result.analyzed_frames:,} frames analyzed on {result.device.upper()}\n"
-                           f"Completed in {result.elapsed_seconds:.1f} seconds"),
+                           f"Completed in {result.elapsed_seconds:.1f} s ({result.elapsed_seconds / max(0.01, result.video.duration):.2f} s/sec)"),
             ("TEMPORAL CONSISTENCY (TCR)", tcr_str),
             ("MULTI-CAMERA CORROBORATION (MCCR)", mccr_str),
         )
@@ -1982,7 +2200,12 @@ class MainWindow(QMainWindow):
         self.workspace_meta.setText("Scanning · please wait")
         self.summary_message.setText("Analyzing the video for weapons. Detection totals will appear after processing completes.")
         self.frame_message.setText("Awaiting the completed detection result.")
-        self._processing_dialog = ProcessingDialog(self.video_info.frame_count, self)
+        self._processing_dialog = ProcessingDialog(
+            self.video_info.frame_count,
+            self,
+            video_info=self.video_info,
+            analysis_fps=ceil(self.video_info.fps),
+        )
         self._processing_dialog.show()
         self._thread = InferenceWorker(self.bridge, self.video_info, self.threshold_slider.value() / 100, self)
         self._thread.progress.connect(self._on_progress, Qt.ConnectionType.QueuedConnection)
@@ -2033,9 +2256,22 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             self._show_error("Playback unavailable", str(exc))
         self.status_title.setText("Detection complete" if result.detections else "No weapons detected")
+        sec_per_vid = result.elapsed_seconds / max(0.01, result.video.duration)
+        analysis_fps_val = ceil(result.video.fps)
         self.status_detail.setText(
-            f"{result.analyzed_frames:,} frames analyzed\n"
-            f"{len(result.detections):,} frame detections · {result.elapsed_seconds:.1f} s"
+            f"Time taken {result.elapsed_seconds:.1f} s for {result.video.duration:.2f} s video ({sec_per_vid:.2f} s/sec)\n"
+            f"{result.video.width}×{result.video.height} @ {result.video.fps:.2f} FPS · {len(result.detections):,} detections ({result.analyzed_frames:,} frames)"
+        )
+        _append_desktop_timing_log(
+            video_name=result.video.path.name,
+            width=result.video.width,
+            height=result.video.height,
+            source_fps=result.video.fps,
+            analysis_fps=analysis_fps_val,
+            duration_sec=result.video.duration,
+            frames=result.analyzed_frames,
+            task="detect",
+            elapsed_sec=result.elapsed_seconds,
         )
         self.enhancement_status.setText(
             "BasicVSR++ enhanced video was analyzed" if self._enhanced_video_active else
