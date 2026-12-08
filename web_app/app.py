@@ -69,14 +69,14 @@ def _logo_data_uri() -> str:
 
 
 @st.cache_data(show_spinner=False)
-def load_library_index(_mtime: float = 0.0) -> dict:
+def load_library_index(mtime: float = 0.0) -> dict:
     if not INDEX_PATH.exists():
         return {"single_videos": [], "multicam_scenes": []}
     return json.loads(INDEX_PATH.read_text(encoding="utf-8"))
 
 
 @st.cache_data(show_spinner=False)
-def load_telemetry(telem_rel: str, _mtime: float = 0.0) -> dict:
+def load_telemetry(telem_rel: str, mtime: float = 0.0) -> dict:
     p = WEB_DATA_DIR / telem_rel
     if not p.exists():
         return {"records_50pct": [], "records_20pct": []}
@@ -84,7 +84,7 @@ def load_telemetry(telem_rel: str, _mtime: float = 0.0) -> dict:
 
 
 @st.cache_data(show_spinner=False)
-def _video_data_uri(rel_path: str, _mtime: float = 0.0) -> str:
+def _video_data_uri(rel_path: str, mtime: float = 0.0) -> str:
     p = WEB_DATA_DIR / rel_path
     if not p.exists():
         return ""
@@ -1028,8 +1028,8 @@ def render_synced_dual_camera_player(
     p2 = WEB_DATA_DIR / rel2
     m1 = p1.stat().st_mtime if p1.exists() else 0.0
     m2 = p2.stat().st_mtime if p2.exists() else 0.0
-    uri1 = _video_data_uri(rel1, _mtime=m1)
-    uri2 = _video_data_uri(rel2, _mtime=m2)
+    uri1 = _video_data_uri(rel1, mtime=m1)
+    uri2 = _video_data_uri(rel2, mtime=m2)
     if not (uri1 and uri2):
         st.warning("Multi-camera video streams unavailable.")
         return
@@ -2192,8 +2192,8 @@ def render_multicam_page(mc_scenes: list[dict]) -> None:
         if mc_ready:
             t1_p = WEB_DATA_DIR / t1_rel
             t2_p = WEB_DATA_DIR / t2_rel
-            t1 = load_telemetry(t1_rel, _mtime=(t1_p.stat().st_mtime if t1_p.exists() else 0.0))
-            t2 = load_telemetry(t2_rel, _mtime=(t2_p.stat().st_mtime if t2_p.exists() else 0.0))
+            t1 = load_telemetry(t1_rel, mtime=(t1_p.stat().st_mtime if t1_p.exists() else 0.0))
+            t2 = load_telemetry(t2_rel, mtime=(t2_p.stat().st_mtime if t2_p.exists() else 0.0))
             recs1 = filter_records(t1, mc_thresh, mc_intel)
             recs2 = filter_records(t2, mc_thresh, mc_intel)
             combined, mc_metrics = compute_multicam_corroboration(recs1, recs2, off1, dur1, off2, dur2, window_sec=win_sec)
@@ -2647,8 +2647,8 @@ def render_evaluator_guide_page(runtime_benchmarks: dict | None = None) -> None:
 
 
 def main() -> None:
-    idx_mtime = INDEX_PATH.stat().st_mtime if INDEX_PATH.exists() else 0.0
-    index = load_library_index(_mtime=idx_mtime)
+    idxmtime = INDEX_PATH.stat().st_mtime if INDEX_PATH.exists() else 0.0
+    index = load_library_index(mtime=idxmtime)
     single_videos = index.get("single_videos", [])
     mc_scenes = index.get("multicam_scenes", [])
     init_state(single_videos, mc_scenes)
@@ -2726,8 +2726,8 @@ def main() -> None:
                 use_mc_e = bool(ss.get("mc_is_enhanced", False)) and bool(active_mc_scene.get("has_enhanced", False))
                 t1_r = active_mc_scene["cam1"]["enhanced_telemetry_rel"] if use_mc_e else active_mc_scene["cam1"]["telemetry_rel"]
                 t2_r = active_mc_scene["cam2"]["enhanced_telemetry_rel"] if use_mc_e else active_mc_scene["cam2"]["telemetry_rel"]
-                mc_t1 = load_telemetry(t1_r, _mtime=((WEB_DATA_DIR / t1_r).stat().st_mtime if (WEB_DATA_DIR / t1_r).exists() else 0.0))
-                mc_t2 = load_telemetry(t2_r, _mtime=((WEB_DATA_DIR / t2_r).stat().st_mtime if (WEB_DATA_DIR / t2_r).exists() else 0.0))
+                mc_t1 = load_telemetry(t1_r, mtime=((WEB_DATA_DIR / t1_r).stat().st_mtime if (WEB_DATA_DIR / t1_r).exists() else 0.0))
+                mc_t2 = load_telemetry(t2_r, mtime=((WEB_DATA_DIR / t2_r).stat().st_mtime if (WEB_DATA_DIR / t2_r).exists() else 0.0))
                 mc_r1 = filter_records(mc_t1, ss["mc_conf_pct"] / 100.0, ss["cctv_intel"])
                 mc_r2 = filter_records(mc_t2, ss["mc_conf_pct"] / 100.0, ss["cctv_intel"])
                 c1_hdr, c2_hdr = active_mc_scene["cam1"], active_mc_scene["cam2"]
