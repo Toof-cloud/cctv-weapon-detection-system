@@ -1,0 +1,908 @@
+{
+  "records_50pct": [
+    {
+      "frame_number": 127,
+      "timestamp_seconds": 6.917,
+      "timestamp_formatted": "00:06.917",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        104,
+        443,
+        134,
+        480
+      ],
+      "norm_box": [
+        0.08125,
+        0.61528,
+        0.10469,
+        0.66667
+      ],
+      "confidence_score": 0.633,
+      "validation_status": "TRANSLUCENT_WALL_SHADOW",
+      "rejection_reason": "TRANSLUCENT_WALL_SHADOW (deep_dark=0.0% < 0.8% on bright surface)"
+    },
+    {
+      "frame_number": 129,
+      "timestamp_seconds": 7.026,
+      "timestamp_formatted": "00:07.026",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        139,
+        496,
+        289,
+        550
+      ],
+      "norm_box": [
+        0.10859,
+        0.68889,
+        0.22578,
+        0.76389
+      ],
+      "confidence_score": 0.688,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.95 below feet)"
+    },
+    {
+      "frame_number": 130,
+      "timestamp_seconds": 7.081,
+      "timestamp_formatted": "00:07.081",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        119,
+        482,
+        328,
+        555
+      ],
+      "norm_box": [
+        0.09297,
+        0.66944,
+        0.25625,
+        0.77083
+      ],
+      "confidence_score": 0.8252,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (width 111.8% > 95.0% of person)"
+    },
+    {
+      "frame_number": 131,
+      "timestamp_seconds": 7.135,
+      "timestamp_formatted": "00:07.135",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        124,
+        488,
+        324,
+        555
+      ],
+      "norm_box": [
+        0.09688,
+        0.67778,
+        0.25312,
+        0.77083
+      ],
+      "confidence_score": 0.8069,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (width 104.2% > 95.0% of person)"
+    },
+    {
+      "frame_number": 132,
+      "timestamp_seconds": 7.19,
+      "timestamp_formatted": "00:07.190",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        125,
+        499,
+        284,
+        549
+      ],
+      "norm_box": [
+        0.09766,
+        0.69306,
+        0.22187,
+        0.7625
+      ],
+      "confidence_score": 0.8963,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.96 below feet)"
+    },
+    {
+      "frame_number": 148,
+      "timestamp_seconds": 8.061,
+      "timestamp_formatted": "00:08.061",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        429,
+        265,
+        515,
+        333
+      ],
+      "norm_box": [
+        0.33516,
+        0.36806,
+        0.40234,
+        0.4625
+      ],
+      "confidence_score": 0.9396,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 150,
+      "timestamp_seconds": 8.17,
+      "timestamp_formatted": "00:08.170",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        322,
+        265,
+        456,
+        383
+      ],
+      "norm_box": [
+        0.25156,
+        0.36806,
+        0.35625,
+        0.53194
+      ],
+      "confidence_score": 0.8701,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 151,
+      "timestamp_seconds": 8.225,
+      "timestamp_formatted": "00:08.225",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        321,
+        256,
+        459,
+        384
+      ],
+      "norm_box": [
+        0.25078,
+        0.35556,
+        0.35859,
+        0.53333
+      ],
+      "confidence_score": 0.9328,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 154,
+      "timestamp_seconds": 8.388,
+      "timestamp_formatted": "00:08.388",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        350,
+        279,
+        449,
+        368
+      ],
+      "norm_box": [
+        0.27344,
+        0.3875,
+        0.35078,
+        0.51111
+      ],
+      "confidence_score": 0.6911,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 155,
+      "timestamp_seconds": 8.443,
+      "timestamp_formatted": "00:08.443",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        347,
+        280,
+        476,
+        389
+      ],
+      "norm_box": [
+        0.27109,
+        0.38889,
+        0.37188,
+        0.54028
+      ],
+      "confidence_score": 0.9461,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 163,
+      "timestamp_seconds": 8.878,
+      "timestamp_formatted": "00:08.878",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        372,
+        282,
+        485,
+        398
+      ],
+      "norm_box": [
+        0.29063,
+        0.39167,
+        0.37891,
+        0.55278
+      ],
+      "confidence_score": 0.7633,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (area 92.6% > 20.0% of person)"
+    },
+    {
+      "frame_number": 166,
+      "timestamp_seconds": 9.042,
+      "timestamp_formatted": "00:09.042",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        468,
+        277,
+        528,
+        340
+      ],
+      "norm_box": [
+        0.36562,
+        0.38472,
+        0.4125,
+        0.47222
+      ],
+      "confidence_score": 0.542,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (area 20.9% > 20.0% of person)"
+    },
+    {
+      "frame_number": 200,
+      "timestamp_seconds": 10.894,
+      "timestamp_formatted": "00:10.894",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        946,
+        343,
+        1043,
+        471
+      ],
+      "norm_box": [
+        0.73906,
+        0.47639,
+        0.81484,
+        0.65417
+      ],
+      "confidence_score": 0.9851,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 1-frame transient proposal)"
+    },
+    {
+      "frame_number": 203,
+      "timestamp_seconds": 11.057,
+      "timestamp_formatted": "00:11.057",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        1014,
+        370,
+        1071,
+        422
+      ],
+      "norm_box": [
+        0.79219,
+        0.51389,
+        0.83672,
+        0.58611
+      ],
+      "confidence_score": 0.945,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=71.0% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 206,
+      "timestamp_seconds": 11.22,
+      "timestamp_formatted": "00:11.220",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        903,
+        399,
+        1023,
+        486
+      ],
+      "norm_box": [
+        0.70547,
+        0.55417,
+        0.79922,
+        0.675
+      ],
+      "confidence_score": 0.5631,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 207,
+      "timestamp_seconds": 11.275,
+      "timestamp_formatted": "00:11.275",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        915,
+        400,
+        1040,
+        480
+      ],
+      "norm_box": [
+        0.71484,
+        0.55556,
+        0.8125,
+        0.66667
+      ],
+      "confidence_score": 0.9341,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 208,
+      "timestamp_seconds": 11.329,
+      "timestamp_formatted": "00:11.329",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        921,
+        401,
+        1042,
+        486
+      ],
+      "norm_box": [
+        0.71953,
+        0.55694,
+        0.81406,
+        0.675
+      ],
+      "confidence_score": 0.9205,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 210,
+      "timestamp_seconds": 11.438,
+      "timestamp_formatted": "00:11.438",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        1090,
+        351,
+        1154,
+        418
+      ],
+      "norm_box": [
+        0.85156,
+        0.4875,
+        0.90156,
+        0.58056
+      ],
+      "confidence_score": 0.8201,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 214,
+      "timestamp_seconds": 11.656,
+      "timestamp_formatted": "00:11.656",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        851,
+        283,
+        986,
+        490
+      ],
+      "norm_box": [
+        0.66484,
+        0.39306,
+        0.77031,
+        0.68056
+      ],
+      "confidence_score": 0.7684,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    }
+  ],
+  "records_20pct": [
+    {
+      "frame_number": 127,
+      "timestamp_seconds": 6.917,
+      "timestamp_formatted": "00:06.917",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        104,
+        443,
+        134,
+        480
+      ],
+      "norm_box": [
+        0.08125,
+        0.61528,
+        0.10469,
+        0.66667
+      ],
+      "confidence_score": 0.633,
+      "validation_status": "TRANSLUCENT_WALL_SHADOW",
+      "rejection_reason": "TRANSLUCENT_WALL_SHADOW (deep_dark=0.0% < 0.8% on bright surface)"
+    },
+    {
+      "frame_number": 129,
+      "timestamp_seconds": 7.026,
+      "timestamp_formatted": "00:07.026",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        139,
+        496,
+        289,
+        550
+      ],
+      "norm_box": [
+        0.10859,
+        0.68889,
+        0.22578,
+        0.76389
+      ],
+      "confidence_score": 0.688,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.95 below feet)"
+    },
+    {
+      "frame_number": 130,
+      "timestamp_seconds": 7.081,
+      "timestamp_formatted": "00:07.081",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        119,
+        482,
+        328,
+        555
+      ],
+      "norm_box": [
+        0.09297,
+        0.66944,
+        0.25625,
+        0.77083
+      ],
+      "confidence_score": 0.8252,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (width 111.8% > 95.0% of person)"
+    },
+    {
+      "frame_number": 131,
+      "timestamp_seconds": 7.135,
+      "timestamp_formatted": "00:07.135",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        124,
+        488,
+        324,
+        555
+      ],
+      "norm_box": [
+        0.09688,
+        0.67778,
+        0.25312,
+        0.77083
+      ],
+      "confidence_score": 0.8069,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (width 104.2% > 95.0% of person)"
+    },
+    {
+      "frame_number": 132,
+      "timestamp_seconds": 7.19,
+      "timestamp_formatted": "00:07.190",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        125,
+        499,
+        284,
+        549
+      ],
+      "norm_box": [
+        0.09766,
+        0.69306,
+        0.22187,
+        0.7625
+      ],
+      "confidence_score": 0.8963,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.96 below feet)"
+    },
+    {
+      "frame_number": 148,
+      "timestamp_seconds": 8.061,
+      "timestamp_formatted": "00:08.061",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        429,
+        265,
+        515,
+        333
+      ],
+      "norm_box": [
+        0.33516,
+        0.36806,
+        0.40234,
+        0.4625
+      ],
+      "confidence_score": 0.9396,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 150,
+      "timestamp_seconds": 8.17,
+      "timestamp_formatted": "00:08.170",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        322,
+        265,
+        456,
+        383
+      ],
+      "norm_box": [
+        0.25156,
+        0.36806,
+        0.35625,
+        0.53194
+      ],
+      "confidence_score": 0.8701,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 151,
+      "timestamp_seconds": 8.225,
+      "timestamp_formatted": "00:08.225",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        321,
+        256,
+        459,
+        384
+      ],
+      "norm_box": [
+        0.25078,
+        0.35556,
+        0.35859,
+        0.53333
+      ],
+      "confidence_score": 0.9328,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 154,
+      "timestamp_seconds": 8.388,
+      "timestamp_formatted": "00:08.388",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        350,
+        279,
+        449,
+        368
+      ],
+      "norm_box": [
+        0.27344,
+        0.3875,
+        0.35078,
+        0.51111
+      ],
+      "confidence_score": 0.6911,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 155,
+      "timestamp_seconds": 8.443,
+      "timestamp_formatted": "00:08.443",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        347,
+        280,
+        476,
+        389
+      ],
+      "norm_box": [
+        0.27109,
+        0.38889,
+        0.37188,
+        0.54028
+      ],
+      "confidence_score": 0.9461,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 163,
+      "timestamp_seconds": 8.878,
+      "timestamp_formatted": "00:08.878",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        372,
+        282,
+        485,
+        398
+      ],
+      "norm_box": [
+        0.29063,
+        0.39167,
+        0.37891,
+        0.55278
+      ],
+      "confidence_score": 0.7633,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (area 92.6% > 20.0% of person)"
+    },
+    {
+      "frame_number": 166,
+      "timestamp_seconds": 9.042,
+      "timestamp_formatted": "00:09.042",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        468,
+        277,
+        528,
+        340
+      ],
+      "norm_box": [
+        0.36562,
+        0.38472,
+        0.4125,
+        0.47222
+      ],
+      "confidence_score": 0.542,
+      "validation_status": "ANTHROPOMETRIC_SCALE_VIOLATION",
+      "rejection_reason": "ANTHROPOMETRIC_SCALE_VIOLATION (area 20.9% > 20.0% of person)"
+    },
+    {
+      "frame_number": 189,
+      "timestamp_seconds": 10.294,
+      "timestamp_formatted": "00:10.294",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        777,
+        308,
+        874,
+        400
+      ],
+      "norm_box": [
+        0.60703,
+        0.42778,
+        0.68281,
+        0.55556
+      ],
+      "confidence_score": 0.4583,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (45.8% < 50.0%)"
+    },
+    {
+      "frame_number": 200,
+      "timestamp_seconds": 10.894,
+      "timestamp_formatted": "00:10.894",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        946,
+        343,
+        1043,
+        471
+      ],
+      "norm_box": [
+        0.73906,
+        0.47639,
+        0.81484,
+        0.65417
+      ],
+      "confidence_score": 0.9851,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 1-frame transient proposal)"
+    },
+    {
+      "frame_number": 201,
+      "timestamp_seconds": 10.948,
+      "timestamp_formatted": "00:10.948",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        934,
+        352,
+        1038,
+        485
+      ],
+      "norm_box": [
+        0.72969,
+        0.48889,
+        0.81094,
+        0.67361
+      ],
+      "confidence_score": 0.4498,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (45.0% < 50.0%)"
+    },
+    {
+      "frame_number": 203,
+      "timestamp_seconds": 11.057,
+      "timestamp_formatted": "00:11.057",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        1014,
+        370,
+        1071,
+        422
+      ],
+      "norm_box": [
+        0.79219,
+        0.51389,
+        0.83672,
+        0.58611
+      ],
+      "confidence_score": 0.945,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=71.0% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 206,
+      "timestamp_seconds": 11.22,
+      "timestamp_formatted": "00:11.220",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        903,
+        399,
+        1023,
+        486
+      ],
+      "norm_box": [
+        0.70547,
+        0.55417,
+        0.79922,
+        0.675
+      ],
+      "confidence_score": 0.5631,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 207,
+      "timestamp_seconds": 11.275,
+      "timestamp_formatted": "00:11.275",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        915,
+        400,
+        1040,
+        480
+      ],
+      "norm_box": [
+        0.71484,
+        0.55556,
+        0.8125,
+        0.66667
+      ],
+      "confidence_score": 0.9341,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 208,
+      "timestamp_seconds": 11.329,
+      "timestamp_formatted": "00:11.329",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        921,
+        401,
+        1042,
+        486
+      ],
+      "norm_box": [
+        0.71953,
+        0.55694,
+        0.81406,
+        0.675
+      ],
+      "confidence_score": 0.9205,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 210,
+      "timestamp_seconds": 11.438,
+      "timestamp_formatted": "00:11.438",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        1090,
+        351,
+        1154,
+        418
+      ],
+      "norm_box": [
+        0.85156,
+        0.4875,
+        0.90156,
+        0.58056
+      ],
+      "confidence_score": 0.8201,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 214,
+      "timestamp_seconds": 11.656,
+      "timestamp_formatted": "00:11.656",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "knife",
+      "bounding_box": [
+        851,
+        283,
+        986,
+        490
+      ],
+      "norm_box": [
+        0.66484,
+        0.39306,
+        0.77031,
+        0.68056
+      ],
+      "confidence_score": 0.7684,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 217,
+      "timestamp_seconds": 11.82,
+      "timestamp_formatted": "00:11.820",
+      "camera_id": "NOV20_Pair03_KitchenLa",
+      "object_label": "handgun",
+      "bounding_box": [
+        1238,
+        363,
+        1276,
+        440
+      ],
+      "norm_box": [
+        0.96719,
+        0.50417,
+        0.99687,
+        0.61111
+      ],
+      "confidence_score": 0.3865,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (38.6% < 50.0%)"
+    }
+  ]
+}

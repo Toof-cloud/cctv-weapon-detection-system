@@ -1,0 +1,1458 @@
+{
+  "records_50pct": [
+    {
+      "frame_number": 132,
+      "timestamp_seconds": 7.225,
+      "timestamp_formatted": "00:07.225",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1,
+        258,
+        32,
+        302
+      ],
+      "norm_box": [
+        0.00078,
+        0.35833,
+        0.025,
+        0.41944
+      ],
+      "confidence_score": 0.5942,
+      "validation_status": "NO_PERSON_IN_SCENE",
+      "rejection_reason": "NO_PERSON_IN_SCENE"
+    },
+    {
+      "frame_number": 142,
+      "timestamp_seconds": 7.773,
+      "timestamp_formatted": "00:07.773",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        7,
+        225,
+        64,
+        304
+      ],
+      "norm_box": [
+        0.00547,
+        0.3125,
+        0.05,
+        0.42222
+      ],
+      "confidence_score": 0.6424,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.04 head/hair/hat region)"
+    },
+    {
+      "frame_number": 149,
+      "timestamp_seconds": 8.156,
+      "timestamp_formatted": "00:08.156",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        111,
+        473,
+        214,
+        559
+      ],
+      "norm_box": [
+        0.08672,
+        0.65694,
+        0.16719,
+        0.77639
+      ],
+      "confidence_score": 0.5233,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=96.5% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 153,
+      "timestamp_seconds": 8.375,
+      "timestamp_formatted": "00:08.375",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        198,
+        510,
+        365,
+        558
+      ],
+      "norm_box": [
+        0.15469,
+        0.70833,
+        0.28516,
+        0.775
+      ],
+      "confidence_score": 0.501,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 155,
+      "timestamp_seconds": 8.484,
+      "timestamp_formatted": "00:08.484",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        211,
+        514,
+        373,
+        563
+      ],
+      "norm_box": [
+        0.16484,
+        0.71389,
+        0.29141,
+        0.78194
+      ],
+      "confidence_score": 0.7888,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 156,
+      "timestamp_seconds": 8.539,
+      "timestamp_formatted": "00:08.539",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        216,
+        514,
+        370,
+        563
+      ],
+      "norm_box": [
+        0.16875,
+        0.71389,
+        0.28906,
+        0.78194
+      ],
+      "confidence_score": 0.6165,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 157,
+      "timestamp_seconds": 8.594,
+      "timestamp_formatted": "00:08.594",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        213,
+        514,
+        371,
+        561
+      ],
+      "norm_box": [
+        0.16641,
+        0.71389,
+        0.28984,
+        0.77917
+      ],
+      "confidence_score": 0.7141,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 158,
+      "timestamp_seconds": 8.648,
+      "timestamp_formatted": "00:08.648",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        214,
+        515,
+        370,
+        562
+      ],
+      "norm_box": [
+        0.16719,
+        0.71528,
+        0.28906,
+        0.78056
+      ],
+      "confidence_score": 0.688,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 163,
+      "timestamp_seconds": 8.922,
+      "timestamp_formatted": "00:08.922",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        235,
+        500,
+        374,
+        553
+      ],
+      "norm_box": [
+        0.18359,
+        0.69444,
+        0.29219,
+        0.76806
+      ],
+      "confidence_score": 0.8458,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.96 below feet)"
+    },
+    {
+      "frame_number": 166,
+      "timestamp_seconds": 9.086,
+      "timestamp_formatted": "00:09.086",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        238,
+        470,
+        401,
+        545
+      ],
+      "norm_box": [
+        0.18594,
+        0.65278,
+        0.31328,
+        0.75694
+      ],
+      "confidence_score": 0.9271,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.98 below feet)"
+    },
+    {
+      "frame_number": 179,
+      "timestamp_seconds": 9.798,
+      "timestamp_formatted": "00:09.798",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        163,
+        361,
+        268,
+        481
+      ],
+      "norm_box": [
+        0.12734,
+        0.50139,
+        0.20938,
+        0.66806
+      ],
+      "confidence_score": 0.6111,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 1-frame transient proposal)"
+    },
+    {
+      "frame_number": 204,
+      "timestamp_seconds": 11.166,
+      "timestamp_formatted": "00:11.166",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        389,
+        312,
+        464,
+        434
+      ],
+      "norm_box": [
+        0.30391,
+        0.43333,
+        0.3625,
+        0.60278
+      ],
+      "confidence_score": 0.5063,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 205,
+      "timestamp_seconds": 11.221,
+      "timestamp_formatted": "00:11.221",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        386,
+        311,
+        468,
+        443
+      ],
+      "norm_box": [
+        0.30156,
+        0.43194,
+        0.36562,
+        0.61528
+      ],
+      "confidence_score": 0.9097,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 206,
+      "timestamp_seconds": 11.276,
+      "timestamp_formatted": "00:11.276",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        394,
+        312,
+        479,
+        447
+      ],
+      "norm_box": [
+        0.30781,
+        0.43333,
+        0.37422,
+        0.62083
+      ],
+      "confidence_score": 0.7467,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 207,
+      "timestamp_seconds": 11.331,
+      "timestamp_formatted": "00:11.331",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        411,
+        311,
+        484,
+        429
+      ],
+      "norm_box": [
+        0.32109,
+        0.43194,
+        0.37812,
+        0.59583
+      ],
+      "confidence_score": 0.6125,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 211,
+      "timestamp_seconds": 11.549,
+      "timestamp_formatted": "00:11.549",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        475,
+        301,
+        553,
+        418
+      ],
+      "norm_box": [
+        0.37109,
+        0.41806,
+        0.43203,
+        0.58056
+      ],
+      "confidence_score": 0.7416,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 215,
+      "timestamp_seconds": 11.768,
+      "timestamp_formatted": "00:11.768",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        534,
+        267,
+        643,
+        408
+      ],
+      "norm_box": [
+        0.41719,
+        0.37083,
+        0.50234,
+        0.56667
+      ],
+      "confidence_score": 0.687,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 231,
+      "timestamp_seconds": 12.644,
+      "timestamp_formatted": "00:12.644",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        877,
+        357,
+        931,
+        410
+      ],
+      "norm_box": [
+        0.68516,
+        0.49583,
+        0.72734,
+        0.56944
+      ],
+      "confidence_score": 0.9716,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 1-frame transient proposal)"
+    },
+    {
+      "frame_number": 231,
+      "timestamp_seconds": 12.644,
+      "timestamp_formatted": "00:12.644",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        854,
+        344,
+        901,
+        408
+      ],
+      "norm_box": [
+        0.66719,
+        0.47778,
+        0.70391,
+        0.56667
+      ],
+      "confidence_score": 0.6068,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=64.9% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 243,
+      "timestamp_seconds": 13.301,
+      "timestamp_formatted": "00:13.301",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1031,
+        337,
+        1076,
+        397
+      ],
+      "norm_box": [
+        0.80547,
+        0.46806,
+        0.84062,
+        0.55139
+      ],
+      "confidence_score": 0.7829,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=75.4% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 245,
+      "timestamp_seconds": 13.411,
+      "timestamp_formatted": "00:13.411",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1015,
+        362,
+        1071,
+        437
+      ],
+      "norm_box": [
+        0.79297,
+        0.50278,
+        0.83672,
+        0.60694
+      ],
+      "confidence_score": 0.8208,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=80.6% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 247,
+      "timestamp_seconds": 13.52,
+      "timestamp_formatted": "00:13.520",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1107,
+        534,
+        1143,
+        577
+      ],
+      "norm_box": [
+        0.86484,
+        0.74167,
+        0.89297,
+        0.80139
+      ],
+      "confidence_score": 0.5007,
+      "validation_status": "VIVID_FABRIC_OR_FURNITURE_TRAP",
+      "rejection_reason": "VIVID_FABRIC_OR_FURNITURE_TRAP (blue_fabric S=80.7 >= 45, H=105.2)"
+    },
+    {
+      "frame_number": 248,
+      "timestamp_seconds": 13.575,
+      "timestamp_formatted": "00:13.575",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1047,
+        462,
+        1083,
+        533
+      ],
+      "norm_box": [
+        0.81797,
+        0.64167,
+        0.84609,
+        0.74028
+      ],
+      "confidence_score": 0.5273,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    },
+    {
+      "frame_number": 251,
+      "timestamp_seconds": 13.739,
+      "timestamp_formatted": "00:13.739",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        944,
+        448,
+        1080,
+        529
+      ],
+      "norm_box": [
+        0.7375,
+        0.62222,
+        0.84375,
+        0.73472
+      ],
+      "confidence_score": 0.9165,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    },
+    {
+      "frame_number": 256,
+      "timestamp_seconds": 14.013,
+      "timestamp_formatted": "00:14.013",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1238,
+        352,
+        1279,
+        403
+      ],
+      "norm_box": [
+        0.96719,
+        0.48889,
+        0.99922,
+        0.55972
+      ],
+      "confidence_score": 0.5296,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    },
+    {
+      "frame_number": 257,
+      "timestamp_seconds": 14.067,
+      "timestamp_formatted": "00:14.067",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1247,
+        333,
+        1278,
+        391
+      ],
+      "norm_box": [
+        0.97422,
+        0.4625,
+        0.99844,
+        0.54306
+      ],
+      "confidence_score": 0.9505,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    }
+  ],
+  "records_20pct": [
+    {
+      "frame_number": 132,
+      "timestamp_seconds": 7.225,
+      "timestamp_formatted": "00:07.225",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1,
+        258,
+        32,
+        302
+      ],
+      "norm_box": [
+        0.00078,
+        0.35833,
+        0.025,
+        0.41944
+      ],
+      "confidence_score": 0.5942,
+      "validation_status": "NO_PERSON_IN_SCENE",
+      "rejection_reason": "NO_PERSON_IN_SCENE"
+    },
+    {
+      "frame_number": 142,
+      "timestamp_seconds": 7.773,
+      "timestamp_formatted": "00:07.773",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        7,
+        225,
+        64,
+        304
+      ],
+      "norm_box": [
+        0.00547,
+        0.3125,
+        0.05,
+        0.42222
+      ],
+      "confidence_score": 0.6424,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.04 head/hair/hat region)"
+    },
+    {
+      "frame_number": 149,
+      "timestamp_seconds": 8.156,
+      "timestamp_formatted": "00:08.156",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        111,
+        473,
+        214,
+        559
+      ],
+      "norm_box": [
+        0.08672,
+        0.65694,
+        0.16719,
+        0.77639
+      ],
+      "confidence_score": 0.5233,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=96.5% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 153,
+      "timestamp_seconds": 8.375,
+      "timestamp_formatted": "00:08.375",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        198,
+        510,
+        365,
+        558
+      ],
+      "norm_box": [
+        0.15469,
+        0.70833,
+        0.28516,
+        0.775
+      ],
+      "confidence_score": 0.501,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 154,
+      "timestamp_seconds": 8.429,
+      "timestamp_formatted": "00:08.429",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        203,
+        511,
+        371,
+        558
+      ],
+      "norm_box": [
+        0.15859,
+        0.70972,
+        0.28984,
+        0.775
+      ],
+      "confidence_score": 0.3524,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (35.2% < 50.0%)"
+    },
+    {
+      "frame_number": 155,
+      "timestamp_seconds": 8.484,
+      "timestamp_formatted": "00:08.484",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        211,
+        514,
+        373,
+        563
+      ],
+      "norm_box": [
+        0.16484,
+        0.71389,
+        0.29141,
+        0.78194
+      ],
+      "confidence_score": 0.7888,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 156,
+      "timestamp_seconds": 8.539,
+      "timestamp_formatted": "00:08.539",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        216,
+        514,
+        370,
+        563
+      ],
+      "norm_box": [
+        0.16875,
+        0.71389,
+        0.28906,
+        0.78194
+      ],
+      "confidence_score": 0.6165,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 157,
+      "timestamp_seconds": 8.594,
+      "timestamp_formatted": "00:08.594",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        213,
+        514,
+        371,
+        561
+      ],
+      "norm_box": [
+        0.16641,
+        0.71389,
+        0.28984,
+        0.77917
+      ],
+      "confidence_score": 0.7141,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 158,
+      "timestamp_seconds": 8.648,
+      "timestamp_formatted": "00:08.648",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        214,
+        515,
+        370,
+        562
+      ],
+      "norm_box": [
+        0.16719,
+        0.71528,
+        0.28906,
+        0.78056
+      ],
+      "confidence_score": 0.688,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 159,
+      "timestamp_seconds": 8.703,
+      "timestamp_formatted": "00:08.703",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        230,
+        515,
+        369,
+        563
+      ],
+      "norm_box": [
+        0.17969,
+        0.71528,
+        0.28828,
+        0.78194
+      ],
+      "confidence_score": 0.3504,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (35.0% < 50.0%)"
+    },
+    {
+      "frame_number": 161,
+      "timestamp_seconds": 8.813,
+      "timestamp_formatted": "00:08.813",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        223,
+        505,
+        373,
+        562
+      ],
+      "norm_box": [
+        0.17422,
+        0.70139,
+        0.29141,
+        0.78056
+      ],
+      "confidence_score": 0.4288,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (42.9% < 50.0%)"
+    },
+    {
+      "frame_number": 163,
+      "timestamp_seconds": 8.922,
+      "timestamp_formatted": "00:08.922",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        235,
+        500,
+        374,
+        553
+      ],
+      "norm_box": [
+        0.18359,
+        0.69444,
+        0.29219,
+        0.76806
+      ],
+      "confidence_score": 0.8458,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.96 below feet)"
+    },
+    {
+      "frame_number": 166,
+      "timestamp_seconds": 9.086,
+      "timestamp_formatted": "00:09.086",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        238,
+        470,
+        401,
+        545
+      ],
+      "norm_box": [
+        0.18594,
+        0.65278,
+        0.31328,
+        0.75694
+      ],
+      "confidence_score": 0.9271,
+      "validation_status": "UNPHYSICAL_PERSON_LOCATION",
+      "rejection_reason": "UNPHYSICAL_PERSON_LOCATION (rel_y=0.98 below feet)"
+    },
+    {
+      "frame_number": 179,
+      "timestamp_seconds": 9.798,
+      "timestamp_formatted": "00:09.798",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        163,
+        361,
+        268,
+        481
+      ],
+      "norm_box": [
+        0.12734,
+        0.50139,
+        0.20938,
+        0.66806
+      ],
+      "confidence_score": 0.6111,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 1-frame transient proposal)"
+    },
+    {
+      "frame_number": 197,
+      "timestamp_seconds": 10.783,
+      "timestamp_formatted": "00:10.783",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        373,
+        302,
+        446,
+        423
+      ],
+      "norm_box": [
+        0.29141,
+        0.41944,
+        0.34844,
+        0.5875
+      ],
+      "confidence_score": 0.4567,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (45.7% < 50.0%)"
+    },
+    {
+      "frame_number": 198,
+      "timestamp_seconds": 10.838,
+      "timestamp_formatted": "00:10.838",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        375,
+        299,
+        445,
+        433
+      ],
+      "norm_box": [
+        0.29297,
+        0.41528,
+        0.34766,
+        0.60139
+      ],
+      "confidence_score": 0.4611,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (46.1% < 50.0%)"
+    },
+    {
+      "frame_number": 203,
+      "timestamp_seconds": 11.112,
+      "timestamp_formatted": "00:11.112",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        390,
+        308,
+        459,
+        423
+      ],
+      "norm_box": [
+        0.30469,
+        0.42778,
+        0.35859,
+        0.5875
+      ],
+      "confidence_score": 0.4004,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (40.0% < 50.0%)"
+    },
+    {
+      "frame_number": 204,
+      "timestamp_seconds": 11.166,
+      "timestamp_formatted": "00:11.166",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        389,
+        312,
+        464,
+        434
+      ],
+      "norm_box": [
+        0.30391,
+        0.43333,
+        0.3625,
+        0.60278
+      ],
+      "confidence_score": 0.5063,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 205,
+      "timestamp_seconds": 11.221,
+      "timestamp_formatted": "00:11.221",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        386,
+        311,
+        468,
+        443
+      ],
+      "norm_box": [
+        0.30156,
+        0.43194,
+        0.36562,
+        0.61528
+      ],
+      "confidence_score": 0.9097,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 206,
+      "timestamp_seconds": 11.276,
+      "timestamp_formatted": "00:11.276",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        394,
+        312,
+        479,
+        447
+      ],
+      "norm_box": [
+        0.30781,
+        0.43333,
+        0.37422,
+        0.62083
+      ],
+      "confidence_score": 0.7467,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 207,
+      "timestamp_seconds": 11.331,
+      "timestamp_formatted": "00:11.331",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        411,
+        311,
+        484,
+        429
+      ],
+      "norm_box": [
+        0.32109,
+        0.43194,
+        0.37812,
+        0.59583
+      ],
+      "confidence_score": 0.6125,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 211,
+      "timestamp_seconds": 11.549,
+      "timestamp_formatted": "00:11.549",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        475,
+        301,
+        553,
+        418
+      ],
+      "norm_box": [
+        0.37109,
+        0.41806,
+        0.43203,
+        0.58056
+      ],
+      "confidence_score": 0.7416,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 215,
+      "timestamp_seconds": 11.768,
+      "timestamp_formatted": "00:11.768",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        534,
+        267,
+        643,
+        408
+      ],
+      "norm_box": [
+        0.41719,
+        0.37083,
+        0.50234,
+        0.56667
+      ],
+      "confidence_score": 0.687,
+      "validation_status": "VALIDATED_TEMPORAL",
+      "rejection_reason": ""
+    },
+    {
+      "frame_number": 216,
+      "timestamp_seconds": 11.823,
+      "timestamp_formatted": "00:11.823",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        539,
+        290,
+        641,
+        396
+      ],
+      "norm_box": [
+        0.42109,
+        0.40278,
+        0.50078,
+        0.55
+      ],
+      "confidence_score": 0.3524,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (35.2% < 50.0%)"
+    },
+    {
+      "frame_number": 220,
+      "timestamp_seconds": 12.042,
+      "timestamp_formatted": "00:12.042",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        647,
+        321,
+        690,
+        371
+      ],
+      "norm_box": [
+        0.50547,
+        0.44583,
+        0.53906,
+        0.51528
+      ],
+      "confidence_score": 0.4523,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (45.2% < 50.0%)"
+    },
+    {
+      "frame_number": 224,
+      "timestamp_seconds": 12.261,
+      "timestamp_formatted": "00:12.261",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        669,
+        354,
+        727,
+        405
+      ],
+      "norm_box": [
+        0.52266,
+        0.49167,
+        0.56797,
+        0.5625
+      ],
+      "confidence_score": 0.4784,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (47.8% < 50.0%)"
+    },
+    {
+      "frame_number": 229,
+      "timestamp_seconds": 12.535,
+      "timestamp_formatted": "00:12.535",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        768,
+        329,
+        842,
+        399
+      ],
+      "norm_box": [
+        0.6,
+        0.45694,
+        0.65781,
+        0.55417
+      ],
+      "confidence_score": 0.4906,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (49.1% < 50.0%)"
+    },
+    {
+      "frame_number": 231,
+      "timestamp_seconds": 12.644,
+      "timestamp_formatted": "00:12.644",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        877,
+        357,
+        931,
+        410
+      ],
+      "norm_box": [
+        0.68516,
+        0.49583,
+        0.72734,
+        0.56944
+      ],
+      "confidence_score": 0.9716,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 1-frame transient proposal)"
+    },
+    {
+      "frame_number": 231,
+      "timestamp_seconds": 12.644,
+      "timestamp_formatted": "00:12.644",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        854,
+        344,
+        901,
+        408
+      ],
+      "norm_box": [
+        0.66719,
+        0.47778,
+        0.70391,
+        0.56667
+      ],
+      "confidence_score": 0.6068,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=64.9% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 243,
+      "timestamp_seconds": 13.301,
+      "timestamp_formatted": "00:13.301",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1031,
+        337,
+        1076,
+        397
+      ],
+      "norm_box": [
+        0.80547,
+        0.46806,
+        0.84062,
+        0.55139
+      ],
+      "confidence_score": 0.7829,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=75.4% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 245,
+      "timestamp_seconds": 13.411,
+      "timestamp_formatted": "00:13.411",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1015,
+        362,
+        1071,
+        437
+      ],
+      "norm_box": [
+        0.79297,
+        0.50278,
+        0.83672,
+        0.60694
+      ],
+      "confidence_score": 0.8208,
+      "validation_status": "BARE_HUMAN_LIMB",
+      "rejection_reason": "BARE_HUMAN_LIMB (skin=80.6% >= 55% empty hand/arm)"
+    },
+    {
+      "frame_number": 247,
+      "timestamp_seconds": 13.52,
+      "timestamp_formatted": "00:13.520",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1107,
+        534,
+        1143,
+        577
+      ],
+      "norm_box": [
+        0.86484,
+        0.74167,
+        0.89297,
+        0.80139
+      ],
+      "confidence_score": 0.5007,
+      "validation_status": "VIVID_FABRIC_OR_FURNITURE_TRAP",
+      "rejection_reason": "VIVID_FABRIC_OR_FURNITURE_TRAP (blue_fabric S=80.7 >= 45, H=105.2)"
+    },
+    {
+      "frame_number": 247,
+      "timestamp_seconds": 13.52,
+      "timestamp_formatted": "00:13.520",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1153,
+        474,
+        1207,
+        558
+      ],
+      "norm_box": [
+        0.90078,
+        0.65833,
+        0.94297,
+        0.775
+      ],
+      "confidence_score": 0.3914,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (39.1% < 50.0%)"
+    },
+    {
+      "frame_number": 248,
+      "timestamp_seconds": 13.575,
+      "timestamp_formatted": "00:13.575",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1047,
+        462,
+        1083,
+        533
+      ],
+      "norm_box": [
+        0.81797,
+        0.64167,
+        0.84609,
+        0.74028
+      ],
+      "confidence_score": 0.5273,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    },
+    {
+      "frame_number": 248,
+      "timestamp_seconds": 13.575,
+      "timestamp_formatted": "00:13.575",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        861,
+        404,
+        912,
+        492
+      ],
+      "norm_box": [
+        0.67266,
+        0.56111,
+        0.7125,
+        0.68333
+      ],
+      "confidence_score": 0.3604,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (36.0% < 50.0%)"
+    },
+    {
+      "frame_number": 249,
+      "timestamp_seconds": 13.629,
+      "timestamp_formatted": "00:13.629",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1047,
+        463,
+        1082,
+        534
+      ],
+      "norm_box": [
+        0.81797,
+        0.64306,
+        0.84531,
+        0.74167
+      ],
+      "confidence_score": 0.4582,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (45.8% < 50.0%)"
+    },
+    {
+      "frame_number": 251,
+      "timestamp_seconds": 13.739,
+      "timestamp_formatted": "00:13.739",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        944,
+        448,
+        1080,
+        529
+      ],
+      "norm_box": [
+        0.7375,
+        0.62222,
+        0.84375,
+        0.73472
+      ],
+      "confidence_score": 0.9165,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    },
+    {
+      "frame_number": 252,
+      "timestamp_seconds": 13.794,
+      "timestamp_formatted": "00:13.794",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "knife",
+      "bounding_box": [
+        961,
+        436,
+        1095,
+        533
+      ],
+      "norm_box": [
+        0.75078,
+        0.60556,
+        0.85547,
+        0.74028
+      ],
+      "confidence_score": 0.4858,
+      "validation_status": "BELOW_CLASS_THRESHOLD",
+      "rejection_reason": "BELOW_CLASS_THRESHOLD (48.6% < 50.0%)"
+    },
+    {
+      "frame_number": 256,
+      "timestamp_seconds": 14.013,
+      "timestamp_formatted": "00:14.013",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1238,
+        352,
+        1279,
+        403
+      ],
+      "norm_box": [
+        0.96719,
+        0.48889,
+        0.99922,
+        0.55972
+      ],
+      "confidence_score": 0.5296,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    },
+    {
+      "frame_number": 257,
+      "timestamp_seconds": 14.067,
+      "timestamp_formatted": "00:14.067",
+      "camera_id": "NOV20_Pair02_LongRemot",
+      "object_label": "handgun",
+      "bounding_box": [
+        1247,
+        333,
+        1278,
+        391
+      ],
+      "norm_box": [
+        0.97422,
+        0.4625,
+        0.99844,
+        0.54306
+      ],
+      "confidence_score": 0.9505,
+      "validation_status": "SUPPRESSED_TEMPORAL_FLICKER",
+      "rejection_reason": "SUPPRESSED_TEMPORAL_FLICKER (Isolated 2-frame transient proposal)"
+    }
+  ]
+}
